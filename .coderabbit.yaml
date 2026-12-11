@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "worker/**"
+      instructions: |
+        Verify Cloudflare Worker TypeScript code never exposes HF_TOKEN or R2 credentials,
+        validates image magic bytes and upload sizes, handles Hugging Face ZeroGPU quota
+        exhaustion and timeouts gracefully, and uses parameterized D1 SQL queries.
+    - path: "frontend/**"
+      instructions: |
+        Verify React + Vite + Tailwind CSS code never references HF_TOKEN or private keys,
+        handles async polling cleanup on unmount, and displays clear ZeroGPU quota errors.
+    - path: "backend/**"
+      instructions: |
+        Verify Python FastAPI + Pydantic backend mirrors the Worker API contract, validates
+        uploads strictly, and never downloads large model checkpoints locally.
+    - path: "hf_space/**"
+      instructions: |
+        Verify Gradio ZeroGPU decorators (@spaces.GPU) and memory optimizations for
+        Wan 2.1 T2V-1.3B and I2V-14B-480P.
+chat:
+  auto_reply: true

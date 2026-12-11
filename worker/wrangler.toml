@@ -1,0 +1,24 @@
+name = "wan21-video-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+HF_T2V_SPACE_ID = "Lightricks/ltx-video-distilled"
+HF_T2V_API_NAME = "text_to_video"
+HF_I2V_SPACE_ID = "multimodalart/wan2-1-fast"
+HF_I2V_API_NAME = "generate_video"
+RATE_LIMIT_PER_HOUR = "10"
+MAX_IMAGE_UPLOAD_MB = "10"
+CORS_ORIGIN = "*"
+
+# Create D1 database with: npx wrangler d1 create wan21-db
+# Then replace database_id below with your created ID.
+[[d1_databases]]
+binding = "DB"
+database_name = "wan21-db"
+database_id = "1b5ba71e-73ad-4d3d-b29c-c5d8d426354a"
+
+# Cloudflare KV Namespace for cardless media storage (up to 25 MiB per video/image)
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "9bd061d26c4e4611b469b5fddc0e2454"

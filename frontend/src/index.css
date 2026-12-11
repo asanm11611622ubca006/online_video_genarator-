@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='amber'] {
+  --studio-bg: #0a090c;
+  --studio-accent: #f59e0b;
+  --studio-accent-soft: rgba(245, 158, 11, 0.14);
+}
+
+[data-theme='cobalt'] {
+  --studio-bg: #080b12;
+  --studio-accent: #3b82f6;
+  --studio-accent-soft: rgba(59, 130, 246, 0.14);
+}
+
+[data-theme='emerald'] {
+  --studio-bg: #070d0c;
+  --studio-accent: #10b981;
+  --studio-accent-soft: rgba(16, 185, 129, 0.14);
+}
+
+@layer utilities {
+  .studio-panel {
+    background: linear-gradient(180deg, rgba(26, 28, 36, 0.9) 0%, rgba(14, 15, 20, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 20px 50px -15px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .studio-bezel {
+    background: linear-gradient(145deg, #1b1d26 0%, #0d0e13 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 30px 70px -18px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(0, 0, 0, 0.6),
+      inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    transform: perspective(1200px) rotateX(0.6deg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .studio-bezel:hover {
+    transform: perspective(1200px) rotateX(0deg) translateY(-2px);
+  }
+}
